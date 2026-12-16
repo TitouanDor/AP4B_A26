@@ -1,14 +1,17 @@
+import java.util.ArrayList;
 import java.util.Random;
 import java.util.Scanner;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 
-public class Pioche extends PileDeCarte {
+public class Pioche{
 
 	private Scanner reader;
+	private ArrayList<CarteMoyenLocomotion> cartes;
 
 
 	public Pioche(){
+		this.cartes = new ArrayList<>();
 		String fichier = "../locomotion.dat";
 		try {
 			this.reader = new Scanner(new FileInputStream(fichier));
@@ -48,16 +51,43 @@ public class Pioche extends PileDeCarte {
 		this.reader.close();
 	}
 
-	public Carte prendreCarte() {
-		return null;
+	public CarteMoyenLocomotion prendreCarte() {
+		int taillePioche = this.cartes.size();
+		if(taillePioche == 0){
+			this.creerPiocheViaDefausse();
+		}
+
+		taillePioche = this.cartes.size();
+		if(taillePioche == 0){
+			return null;
+		}
+
+		Random rdm = new Random();
+		int indice = rdm.nextInt(taillePioche);
+		CarteMoyenLocomotion carte = this.cartes.get(indice);
+		this.cartes.remove(carte);
+		return carte;
 	}
+
+	public void afficher(){
+        for (CarteMoyenLocomotion carte : this.cartes) {
+            carte.afficher();
+        }
+    }
 
 	private void creerPiocheViaDefausse() {
 
 	}
 
-	public PileDeCarte prendreNCartes(int nombre) {
-		return null;
+	public ArrayList<CarteMoyenLocomotion> prendreNCartes(int nombre) {
+		ArrayList<CarteMoyenLocomotion> resultat = new ArrayList<>();
+		for(int i = 0; i < nombre; ++i){
+			resultat.add(this.prendreCarte());
+		}
+		return resultat;
 	}
 
+	public int obtTaille(){
+		return this.cartes.size();
+	}
 }
