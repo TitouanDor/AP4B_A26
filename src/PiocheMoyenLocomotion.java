@@ -86,8 +86,13 @@ public class PiocheMoyenLocomotion {
 
 	public ArrayList<CarteMoyenLocomotion> prendreNCartes(int nombre) {
 		ArrayList<CarteMoyenLocomotion> resultat = new ArrayList<>();
+        CarteMoyenLocomotion carte;
 		for(int i = 0; i < nombre; ++i){
-			resultat.add(this.prendreCarte());
+			carte = this.prendreCarte();
+			if(carte == null){
+				return resultat;
+			}
+			resultat.add(carte);
 		}
 		return resultat;
 	}
