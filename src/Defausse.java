@@ -18,7 +18,7 @@ public class Defausse {
 		return resultat;
 	}
 
-	public void mettreNCarte(ArrayList<CarteMoyenLocomotion> cartes) {
+	public void mettreNCartes(ArrayList<CarteMoyenLocomotion> cartes) {
 		for (CarteMoyenLocomotion carte : cartes) {
 			this.cartes.add(carte);
 		}

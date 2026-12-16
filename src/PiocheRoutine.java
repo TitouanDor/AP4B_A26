@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 import java.util.Random;
 
-public class PiocheRoutine extends Pioche {
+public class PiocheRoutine {
 
 	private ArrayList<CarteRoutine> cartes;
 
@@ -30,7 +30,6 @@ public class PiocheRoutine extends Pioche {
 		this.cartes.remove(carte);
 		return carte;
 	}
-
 
 	public ArrayList<CarteRoutine> prendreNCartes(int nombre){
 		ArrayList<CarteRoutine> resultat = new ArrayList<>();
