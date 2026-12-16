@@ -4,7 +4,7 @@ import java.util.Scanner;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 
-public class PiocheMoyenLocomotion extends Pioche {
+public class PiocheMoyenLocomotion {
 
     private Scanner reader;
 	private ArrayList<CarteMoyenLocomotion> cartes;
