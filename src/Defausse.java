@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 
-public class Defausse extends PileDeCarte {
+public class Defausse {
 
 	private ArrayList<CarteMoyenLocomotion> cartes;
 

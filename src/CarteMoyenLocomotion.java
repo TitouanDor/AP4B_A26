@@ -1,4 +1,4 @@
-public class CarteMoyenLocomotion extends Carte {
+public class CarteMoyenLocomotion {
 
 	private String type;
 
@@ -10,7 +10,6 @@ public class CarteMoyenLocomotion extends Carte {
 		this.type = type;
 	}
 
-	@Override
 	public void afficher(){
 		System.out.println(type);
 	}

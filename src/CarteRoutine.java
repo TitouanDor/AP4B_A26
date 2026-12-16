@@ -1,4 +1,4 @@
-public class CarteRoutine extends Carte {
+public class CarteRoutine{
 
 	private Lieu lieu1;
 
@@ -41,6 +41,10 @@ public class CarteRoutine extends Carte {
 
 	public int obtPoint() {
 		return this.point;
+	}
+
+	public void afficher(){
+		System.out.println(this.lieu1.obtNom() + " " + this.lieu2.obtNom() + " " + this.point);
 	}
 
 }

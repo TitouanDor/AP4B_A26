@@ -1,3 +1,3 @@
-public class Main extends PileDeCarte {
+public class Main {
 
 }
