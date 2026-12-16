@@ -1,4 +1,5 @@
-public class Plateau  {
+
+public class Plateau{
 
 	public void creerPlateau() {
 

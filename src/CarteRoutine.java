@@ -7,11 +7,11 @@ public class CarteRoutine extends Carte {
 	private int point;
 
 	public Lieu obtLieu1() {
-		return null;
+		return this.lieu1;
 	}
 
 	public Lieu obtLieu2() {
-		return null;
+		return this.lieu2;
 	}
 
 	public boolean estCompletee() {

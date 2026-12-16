@@ -19,15 +19,15 @@ public class Joueur {
 	}
 
 	public int obtNombreJetons() {
-		return 0;
+		return this.nombreJetons;
 	}
 
 	public String obtNom() {
-		return null;
+		return this.nom;
 	}
 
 	public String obtCouleur() {
-		return null;
+		return this.couleur;
 	}
 
 	private boolean construirePanneauCovoit(Lieu lieu) {

@@ -4,18 +4,19 @@ public class Lieu {
 
 	private boolean disponible;
 
-	private Joueur propriétaire;
+	private Joueur proprietaire;
 
 	public boolean estDispo() {
-		return false;
+		return this.disponible;
 	}
 
 	public String obtNom() {
-		return null;
+		return this.nom;
 	}
 
 	public void mettreIndispo(Joueur joueur) {
-
+		this.proprietaire = joueur;
+		this.disponible = false;
 	}
 
 }

@@ -10,29 +10,31 @@ public class Route {
 
 	private Lieu lieu2;
 
-	private Joueur propriétaire;
+	private Joueur proprietaire;
 
 	public boolean estDispo() {
-		return false;
+		return this.disponible;
 	}
 
 	public String obtType() {
-		return null;
+		return this.type;
 	}
 
 	public int obtLongueur() {
-		return 0;
+		return this.longueur;
 	}
 
 	public Lieu obtLieu1() {
-		return null;
+		return this.lieu1;
 	}
 
 	public Lieu obtLieu2() {
-		return null;
+		return this.lieu2;
 	}
 
 	public void mettreIndispo(Joueur joueur) {
+		this.disponible = false;
+		this.proprietaire = joueur;
 
 	}
 

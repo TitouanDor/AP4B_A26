@@ -6,6 +6,10 @@ public class Jeu {
 
 	private boolean tourFinal;
 
+	public static void main(String[] args){
+        System.out.println("Hello World !");
+    }
+
 	public void defNbJoueur(int nombre) {
 
 	}
@@ -19,7 +23,7 @@ public class Jeu {
 	}
 
 	public boolean enCours() {
-		return false;
+		return this.estEnCours;
 	}
 
 }
