@@ -20,13 +20,11 @@ public class Graphe {
 	}
 
 	private void chargerPrecon(){
-		System.out.println("chargerPrecon");
-		this.chargerLieu();
+		this.chargerLieu("../preconstruit/lieu.dat");
 		this.chargerRoute();
 	}
 
-	private void chargerLieu(){
-		String fichier = "../preconstruit/lieu.dat";
+	private void chargerLieu(String fichier){
 		try {
 			this.reader = new Scanner(new FileInputStream(fichier));
 		} catch (FileNotFoundException e){
@@ -97,7 +95,7 @@ public class Graphe {
 	}
 
 	public void creerGraphe() {
-
+		//creer un graphe aléatoirement
 	}
 
 	private Lieu obtLieu(String nom){
@@ -106,7 +104,6 @@ public class Graphe {
 				return l;
 			}
 		}
-
 		return null;
 	}
 
