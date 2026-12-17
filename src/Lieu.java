@@ -35,4 +35,8 @@ public class Lieu {
 		return this.proprietaire;
 	}
 
+	public void afficher(){
+		System.out.println("Lieu : " + this.nom);
+	}
+
 }

@@ -1,0 +1,5 @@
+#lieu1;lieu2;longueur;type
+T306;P406;3;pied
+T306;B102;7;voiture
+A101;B102;4;velo
+A101;T306;8;train

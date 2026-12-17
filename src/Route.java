@@ -12,6 +12,18 @@ public class Route {
 
 	private Joueur proprietaire;
 
+	public Route(Lieu lieu1, Lieu lieu2, int longueur, String type) throws Exception{
+		if(lieu1 == lieu2){
+			throw new Exception("meme lieu pour la route");
+		}
+		this.lieu1 = lieu1;
+		this.lieu2 = lieu2;
+		this.longueur = longueur;
+		this.type = type;
+		this.proprietaire = null;
+		this.disponible = false;
+	}
+
 	public boolean estDispo() {
 		return this.disponible;
 	}
@@ -39,6 +51,10 @@ public class Route {
 
 	public Joueur obtProprio(){
 		return this.proprietaire;
+	}
+
+	public void afficher(){
+		System.out.println("Route : " + this.lieu1.obtNom() + " " + this.lieu2.obtNom() + " " + this.longueur + " " + this.type);
 	}
 
 }
