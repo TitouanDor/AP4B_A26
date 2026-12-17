@@ -8,7 +8,7 @@ public class Lieu {
 
 	public Lieu(){
 		this.nom = "DEFAULT";
-		this.disponible = false;
+		this.disponible = true;
 		this.proprietaire = null;
 	}
 

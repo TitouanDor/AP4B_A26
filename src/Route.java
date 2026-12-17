@@ -21,7 +21,7 @@ public class Route {
 		this.longueur = longueur;
 		this.type = type;
 		this.proprietaire = null;
-		this.disponible = false;
+		this.disponible = true;
 	}
 
 	public boolean estDispo() {
