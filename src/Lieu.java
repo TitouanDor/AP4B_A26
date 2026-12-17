@@ -38,5 +38,4 @@ public class Lieu {
 	public void afficher(){
 		System.out.println("Lieu : " + this.nom);
 	}
-
 }

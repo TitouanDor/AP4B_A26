@@ -118,4 +118,49 @@ public class Graphe {
 			l.afficher();
 		}
 	}
+
+	public boolean chemainEntre(Lieu l1, Lieu l2, Joueur joueur){
+		//Cherche un chemain si joueur = null regarde qu'importe le proprio des chemains
+		ArrayList<Lieu> aVisiter = new ArrayList<>();
+		ArrayList<Lieu> visiter = new ArrayList<>();
+		aVisiter.add(l1);
+		Lieu lieuActuel;
+
+		while (!aVisiter.isEmpty()){
+			lieuActuel = aVisiter.get(0);
+			aVisiter.remove(0);
+			if(lieuActuel.equals(l2)){
+				return true;
+			} else if (visiter.contains(lieuActuel)){
+				continue;
+			}
+			visiter.add(lieuActuel);
+			aVisiter.addAll(this.obtLieuVoisin(lieuActuel, joueur));
+		}
+
+		return false;
+	}
+
+	private ArrayList<Lieu> obtLieuVoisin(Lieu l, Joueur joueur){
+		ArrayList<Lieu> resultat = new ArrayList<>();
+		Lieu lieu;
+		for (Route r : this.routes) {
+			if(joueur != null && r.obtProprio()!=joueur){
+				continue;
+			}
+			if(r.obtLieu1().equals(l)){
+				lieu = r.obtLieu2();
+				if(!resultat.contains(lieu)){
+					resultat.add(lieu);
+				}
+			} else if (r.obtLieu2().equals(l)){
+				lieu = r.obtLieu1();
+				if(!resultat.contains(lieu)){
+					resultat.add(lieu);
+				}
+			}
+		}
+
+		return resultat;
+	}
 }

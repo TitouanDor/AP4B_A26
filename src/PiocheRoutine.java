@@ -48,6 +48,12 @@ public class PiocheRoutine {
 				if(lieu1 == null || lieu2 == null){
 					continue;
 				}
+
+				if(!graphe.chemainEntre(lieu1, lieu2, null)){
+					System.err.println("pas de chemain entre " + lieu1.obtNom() + " et " + lieu2.obtNom());
+					continue;
+				}
+
 				int longueur = Integer.parseInt(data[2]);
 
 				try{
