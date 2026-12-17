@@ -7,11 +7,14 @@ public class Jeu {
 	private boolean tourFinal;
 
 	public static void main(String[] args){
+		boolean precon = true;
         System.out.println("Hello World !");
 		Defausse d = new Defausse();
 		PiocheMoyenLocomotion p = new PiocheMoyenLocomotion(d);
-		Graphe g = new Graphe(true);
+		Graphe g = new Graphe(precon);
 		g.afficher();
+		PiocheRoutine pr = new PiocheRoutine(precon, 0, g);
+		pr.afficher();
 		
     }
 

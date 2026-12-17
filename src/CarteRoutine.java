@@ -6,19 +6,10 @@ public class CarteRoutine{
 
 	private int point;
 
-	public CarteRoutine(){
-		this.lieu1 = new Lieu();
-		this.lieu2 = new Lieu();
-		this.point = 5;
-	}
-
-	public CarteRoutine(Lieu lieu1, Lieu lieu2){
-		this.lieu1 = lieu1;
-		this.lieu2 = lieu2;
-		this.point = 5;
-	}
-
-	public CarteRoutine(Lieu lieu1, Lieu lieu2, int point){
+	public CarteRoutine(Lieu lieu1, Lieu lieu2, int point) throws Exception{
+		if(lieu1 == lieu2 || lieu1 == null || lieu2 == null){
+			throw new Exception("Lieu invalides");
+		}
 		this.lieu1 = lieu1;
 		this.lieu2 = lieu2;
 		if(point < 5){

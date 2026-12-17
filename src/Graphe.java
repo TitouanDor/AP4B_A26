@@ -98,7 +98,7 @@ public class Graphe {
 		//creer un graphe aléatoirement
 	}
 
-	private Lieu obtLieu(String nom){
+	public Lieu obtLieu(String nom){
 		for (Lieu l : this.lieux) {
 			if(l.obtNom().equals(nom)){
 				return l;
