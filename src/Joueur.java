@@ -14,9 +14,9 @@ public class Joueur {
 
 	}
 
-	private void piocher(PileDeCarte source) {
+	/*private void piocher("PileDeCarte" source) {
 
-	}
+	}*/
 
 	public int obtNombreJetons() {
 		return this.nombreJetons;

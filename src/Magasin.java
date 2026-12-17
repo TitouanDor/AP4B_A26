@@ -1,4 +1,4 @@
-public class Magasin extends PileDeCarte {
+public class Magasin {
 
 	public CarteMoyenLocomotion prendreCarteId(int numero) {
 		return null;

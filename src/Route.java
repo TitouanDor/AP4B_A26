@@ -35,7 +35,10 @@ public class Route {
 	public void mettreIndispo(Joueur joueur) {
 		this.disponible = false;
 		this.proprietaire = joueur;
+	}
 
+	public Joueur obtProprio(){
+		return this.proprietaire;
 	}
 
 }
