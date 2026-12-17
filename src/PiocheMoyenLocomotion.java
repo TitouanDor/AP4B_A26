@@ -4,12 +4,25 @@ import java.util.Scanner;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 
+/**
+ * Représente la pioche des cartes moyen de locomotion ({@link CarteMoyenLocomotion}).
+ * Les cartes ne sont pas mélangées : chaque tirage se fait au hasard.
+ * Quand la pioche est vide, elle est rechargée avec la {@link Defausse}.
+ */
 public class PiocheMoyenLocomotion {
 
+    /** Lecteur utilisé pour charger le fichier des cartes. */
     private Scanner reader;
+	/** Cartes restantes dans la pioche. */
 	private ArrayList<CarteMoyenLocomotion> cartes;
+	/** Défausse utilisée pour recharger la pioche. */
 	private Defausse defausse;
 
+    /**
+     * Crée la pioche et charge ses cartes depuis ../locomotion.dat.
+     *
+     * @param defausse la défausse utilisée pour recharger la pioche quand elle est vide
+     */
     public PiocheMoyenLocomotion(Defausse defausse){
 		this.defausse = defausse;
 		this.cartes = new ArrayList<>();
@@ -24,6 +37,11 @@ public class PiocheMoyenLocomotion {
 
 	}
 
+    /**
+     * Charge les cartes depuis le fichier ouvert par le constructeur, puis le ferme.
+     * Format d'une ligne : nombreDeCarte;TypeDeCarte
+     * Les lignes vides, les commentaires (#) et les lignes mal formatées sont ignorés.
+     */
     private void chargerCarte(){
 		while(this.reader.hasNextLine()){
 			String ligne = this.reader.nextLine().trim(); 
@@ -52,6 +70,12 @@ public class PiocheMoyenLocomotion {
 		this.reader.close();
 	}
 
+    /**
+     * Tire une carte au hasard et la retire de la pioche.
+     * Si la pioche est vide, elle est d'abord rechargée avec la défausse.
+     *
+     * @return la carte tirée, ou null si la pioche et la défausse sont vides
+     */
     public CarteMoyenLocomotion prendreCarte() {
 		int taillePioche = this.cartes.size();
 		if(taillePioche == 0){
@@ -70,20 +94,31 @@ public class PiocheMoyenLocomotion {
 		return carte;
 	}
 
+    /**
+     * Affiche toutes les cartes restantes dans la console.
+     */
     public void afficher(){
         for (CarteMoyenLocomotion carte : this.cartes) {
             carte.afficher();
         }
     }
 
+	/** Transfère toutes les cartes de la défausse dans la pioche. */
 	private void creerPiocheViaDefausse() {
-		ArrayList<CarteMoyenLocomotion> tmp = this.defausse.obtToutesCartes();
+		ArrayList<CarteMoyenLocomotion> tmp = this.defausse.viderDefausse();
 		for (CarteMoyenLocomotion carte : tmp) {
 			this.cartes.add(carte);
 		}
 
 	}
 
+	/**
+	 * Tire plusieurs cartes au hasard et les retire de la pioche.
+	 *
+	 * @param nombre le nombre de cartes à tirer
+	 * @return les cartes tirées, moins nombreuses que demandé si la pioche
+	 *         et la défausse se vident
+	 */
 	public ArrayList<CarteMoyenLocomotion> prendreNCartes(int nombre) {
 		ArrayList<CarteMoyenLocomotion> resultat = new ArrayList<>();
         CarteMoyenLocomotion carte;
@@ -97,6 +132,9 @@ public class PiocheMoyenLocomotion {
 		return resultat;
 	}
 
+    /**
+     * @return le nombre de cartes restantes dans la pioche, sans compter la défausse
+     */
     public int obtTaille(){
         return this.cartes.size();
     }

@@ -1,11 +1,26 @@
+/**
+ * Représente une carte routine : un objectif qui demande de relier deux {@link Lieu}
+ * pour gagner des points.
+ */
 public class CarteRoutine{
 
+	/** Premier lieu à relier. */
 	private Lieu lieu1;
 
+	/** Second lieu à relier. */
 	private Lieu lieu2;
 
+	/** Nombre de points de la carte (5 au minimum). */
 	private int point;
 
+	/**
+	 * Crée une carte routine.
+	 *
+	 * @param lieu1 le premier lieu à relier
+	 * @param lieu2 le second lieu à relier
+	 * @param point le nombre de points de la carte, ramené à 5 s'il est inférieur
+	 * @throws Exception si un des lieux est null ou si les deux lieux sont identiques
+	 */
 	public CarteRoutine(Lieu lieu1, Lieu lieu2, int point) throws Exception{
 		if(lieu1 == lieu2 || lieu1 == null || lieu2 == null){
 			throw new Exception("Lieu invalides");
@@ -18,22 +33,39 @@ public class CarteRoutine{
 		this.point = point;
 	}
 
+	/**
+	 * @return le premier lieu à relier
+	 */
 	public Lieu obtLieu1() {
 		return this.lieu1;
 	}
 
+	/**
+	 * @return le second lieu à relier
+	 */
 	public Lieu obtLieu2() {
 		return this.lieu2;
 	}
 
+	/**
+	 * Indique si l'objectif est rempli (pas encore implémenté).
+	 *
+	 * @return toujours false pour le moment
+	 */
 	public boolean estCompletee() {
 		return false;
 	}
 
+	/**
+	 * @return le nombre de points de la carte
+	 */
 	public int obtPoint() {
 		return this.point;
 	}
 
+	/**
+	 * Affiche les deux lieux et le nombre de points dans la console.
+	 */
 	public void afficher(){
 		System.out.println(this.lieu1.obtNom() + " " + this.lieu2.obtNom() + " " + this.point);
 	}

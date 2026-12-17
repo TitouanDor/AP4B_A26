@@ -4,11 +4,25 @@ import java.util.Scanner;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 
+/**
+ * Représente la pioche des cartes routine ({@link CarteRoutine}).
+ * Les cartes ne sont pas mélangées : chaque tirage se fait au hasard.
+ */
 public class PiocheRoutine {
 
+	/** Cartes restantes dans la pioche. */
 	private ArrayList<CarteRoutine> cartes;
+	/** Lecteur utilisé pour charger le fichier des cartes préconstruites. */
 	private Scanner reader;
 
+	/**
+	 * Crée la pioche des cartes routine.
+	 *
+	 * @param preconstruit true pour charger les cartes préconstruites,
+	 *                     false pour les générer (pas encore implémenté)
+	 * @param nombreCarte le nombre de cartes à générer (pas encore utilisé)
+	 * @param graphe le graphe qui contient les lieux des cartes
+	 */
 	public PiocheRoutine(boolean preconstruit, int nombreCarte, Graphe graphe){
 		this.cartes = new ArrayList<>();
 		if(preconstruit){
@@ -18,6 +32,14 @@ public class PiocheRoutine {
 		}
 	}
 
+	/**
+	 * Charge les cartes depuis ../preconstruit/routine.dat.
+	 * Format d'une ligne : lieu1;lieu2;point
+	 * Les lignes vides, les commentaires (#) et les cartes invalides (lieu inconnu,
+	 * lieux identiques, aucun chemin entre les lieux, mauvais format) sont ignorés.
+	 *
+	 * @param graphe le graphe utilisé pour retrouver les lieux et vérifier les chemins
+	 */
 	private void chargerPrecon(Graphe graphe){
 		String fichier = "../preconstruit/routine.dat";
 		try {
@@ -54,10 +76,10 @@ public class PiocheRoutine {
 					continue;
 				}
 
-				int longueur = Integer.parseInt(data[2]);
+				int point = Integer.parseInt(data[2]);
 
 				try{
-					carte = new CarteRoutine(lieu1, lieu2, longueur);
+					carte = new CarteRoutine(lieu1, lieu2, point);
 				} catch (Exception e){
 					continue;
 				}
@@ -70,9 +92,18 @@ public class PiocheRoutine {
 		}
 	}
 
-	//IL FAUT METTRE EN PLACE LA GENERATION DES CARTES
+	/**
+	 * Génère les cartes de la pioche (pas encore implémenté).
+	 *
+	 * @param graphe le graphe à partir duquel générer les cartes
+	 */
 	private void creerPioche(Graphe graphe){}
 
+	/**
+	 * Tire une carte au hasard et la retire de la pioche.
+	 *
+	 * @return la carte tirée, ou null si la pioche est vide
+	 */
 	private CarteRoutine prendreCarte(){
 		int taille = this.cartes.size();
 		if(taille == 0){
@@ -86,6 +117,12 @@ public class PiocheRoutine {
 		return carte;
 	}
 
+	/**
+	 * Tire plusieurs cartes au hasard et les retire de la pioche.
+	 *
+	 * @param nombre le nombre de cartes à tirer
+	 * @return les cartes tirées, moins nombreuses que demandé si la pioche se vide
+	 */
 	public ArrayList<CarteRoutine> prendreNCartes(int nombre){
 		ArrayList<CarteRoutine> resultat = new ArrayList<>();
 		CarteRoutine carte;
@@ -99,10 +136,18 @@ public class PiocheRoutine {
 		return resultat;
 	}
 
+	/**
+	 * Remet une carte dans la pioche.
+	 *
+	 * @param carte la carte à remettre
+	 */
 	public void mettreCarte(CarteRoutine carte) {
 		this.cartes.add(carte);
 	}
 
+	/**
+	 * Affiche toutes les cartes restantes dans la console.
+	 */
 	public void afficher(){
 		for (CarteRoutine c : this.cartes) {
 			c.afficher();
