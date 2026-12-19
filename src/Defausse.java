@@ -2,18 +2,16 @@ import java.util.ArrayList;
 
 /**
  * Représente la défausse des cartes moyen de locomotion.
+ * La défausse est elle-même la liste ({@link ArrayList}) des cartes défaussées.
  * Elle sert à recharger la {@link PiocheMoyenLocomotion} quand celle-ci est vide.
  */
-public class Defausse {
-
-	/** Cartes présentes dans la défausse. */
-	private ArrayList<CarteMoyenLocomotion> cartes;
+public class Defausse extends ArrayList<CarteMoyenLocomotion> {
 
 	/**
 	 * Crée une défausse vide.
 	 */
 	public Defausse(){
-		this.cartes = new ArrayList<>();
+		super();
 	}
 
 	/**
@@ -22,7 +20,7 @@ public class Defausse {
 	 * @param carte la carte à défausser
 	 */
 	public void mettreCarte(CarteMoyenLocomotion carte) {
-		this.cartes.add(carte);
+		this.add(carte);
 	}
 
 	/**
@@ -32,8 +30,8 @@ public class Defausse {
 	 * @return les cartes qui étaient dans la défausse
 	 */
 	public ArrayList<CarteMoyenLocomotion> viderDefausse() {
-		ArrayList<CarteMoyenLocomotion> resultat = new ArrayList<>(cartes); // copie
-		cartes.clear();
+		ArrayList<CarteMoyenLocomotion> resultat = new ArrayList<>(this); // copie
+		this.clear();
 		return resultat;
 	}
 
@@ -44,7 +42,7 @@ public class Defausse {
 	 */
 	public void mettreNCartes(ArrayList<CarteMoyenLocomotion> cartes) {
 		for (CarteMoyenLocomotion carte : cartes) {
-			this.cartes.add(carte);
+			this.add(carte);
 		}
 	}
 }
