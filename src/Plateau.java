@@ -1,6 +1,9 @@
 
 public class Plateau{
 
+	public Plateau(boolean construirePreconstruit){	
+	}
+
 	public void creerPlateau() {
 
 	}

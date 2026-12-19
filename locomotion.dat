@@ -1,5 +1,7 @@
 #nombreDeCarte;TypeDeCarte
-20;velo
-20;pied
-20;voiture
-20;train
+64;pied
+33;bus
+33;velo
+26;voiture
+24;train
+26;optymo
