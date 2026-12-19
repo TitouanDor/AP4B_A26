@@ -12,9 +12,8 @@ public class Jeu {
 		Defausse d = new Defausse();
 		PiocheMoyenLocomotion p = new PiocheMoyenLocomotion(d);
 		Graphe g = new Graphe(precon);
-		g.afficher();
 		PiocheRoutine pr = new PiocheRoutine(precon, 0, g);
-		pr.afficher();
+		Magasin m = new Magasin(p, d);
 		
     }
 
