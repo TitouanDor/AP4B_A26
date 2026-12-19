@@ -6,15 +6,14 @@ import java.io.FileNotFoundException;
 
 /**
  * Représente la pioche des cartes routine ({@link CarteRoutine}).
+ * La pioche est elle-même la liste ({@link ArrayList}) des cartes restantes.
  * Les cartes ne sont pas mélangées : chaque tirage se fait au hasard.
  */
-public class PiocheRoutine {
+public class PiocheRoutine extends ArrayList<CarteRoutine>{
 
-	/** Cartes restantes dans la pioche. */
-	private ArrayList<CarteRoutine> cartes;
 	/** Lecteur utilisé pour charger le fichier des cartes préconstruites. */
 	private Scanner reader;
-	/** generateur pour tirer une carte au hasard */
+	/** Générateur utilisé pour tirer une carte au hasard. */
 	private Random rdm;
 
 	/**
@@ -26,7 +25,7 @@ public class PiocheRoutine {
 	 * @param graphe le graphe qui contient les lieux des cartes
 	 */
 	public PiocheRoutine(boolean preconstruit, int nombreCarte, Graphe graphe){
-		this.cartes = new ArrayList<>();
+		super();
 		this.rdm = new Random();
 		if(preconstruit){
 			this.chargerPrecon(graphe);
@@ -88,7 +87,7 @@ public class PiocheRoutine {
 					continue;
 				}
 
-				this.cartes.add(carte);
+				this.add(carte);
 				
 			} catch (NumberFormatException e){
 				System.err.println("Erreur de formatage sur la ligne : " + ligne);
@@ -110,14 +109,14 @@ public class PiocheRoutine {
 	 * @return la carte tirée, ou null si la pioche est vide
 	 */
 	private CarteRoutine prendreCarte(){
-		int taille = this.cartes.size();
+		int taille = this.size();
 		if(taille == 0){
 			return null;
 		}
 
 		int indice = rdm.nextInt(taille);
-		CarteRoutine carte =  this.cartes.get(indice);
-		this.cartes.remove(carte);
+		CarteRoutine carte =  this.get(indice);
+		this.remove(carte);
 		return carte;
 	}
 
@@ -146,14 +145,14 @@ public class PiocheRoutine {
 	 * @param carte la carte à remettre
 	 */
 	public void mettreCarte(CarteRoutine carte) {
-		this.cartes.add(carte);
+		this.add(carte);
 	}
 
 	/**
 	 * Affiche toutes les cartes restantes dans la console.
 	 */
 	public void afficher(){
-		for (CarteRoutine c : this.cartes) {
+		for (CarteRoutine c : this) {
 			c.afficher();
 		}
 	}

@@ -6,15 +6,16 @@ import java.io.FileNotFoundException;
 
 /**
  * Représente la pioche des cartes moyen de locomotion ({@link CarteMoyenLocomotion}).
+ * La pioche est elle-même la liste ({@link ArrayList}) des cartes restantes.
  * Les cartes ne sont pas mélangées : chaque tirage se fait au hasard.
- * Quand la pioche est vide, elle est rechargée avec la {@link Defausse}.
+ * Quand la pioche est vide, elle est rechargée avec la {@link Defausse}
+ * au tirage suivant.
  */
-public class PiocheMoyenLocomotion {
+public class PiocheMoyenLocomotion extends ArrayList<CarteMoyenLocomotion>{
 
     /** Lecteur utilisé pour charger le fichier des cartes. */
     private Scanner reader;
-	/** Cartes restantes dans la pioche. */
-	private ArrayList<CarteMoyenLocomotion> cartes;
+	
 	/** Défausse utilisée pour recharger la pioche. */
 	private Defausse defausse;
 
@@ -24,8 +25,8 @@ public class PiocheMoyenLocomotion {
      * @param defausse la défausse utilisée pour recharger la pioche quand elle est vide
      */
     public PiocheMoyenLocomotion(Defausse defausse){
+		super();
 		this.defausse = defausse;
-		this.cartes = new ArrayList<>();
 		String fichier = "../locomotion.dat";
 		try {
 			this.reader = new Scanner(new FileInputStream(fichier));
@@ -61,7 +62,7 @@ public class PiocheMoyenLocomotion {
 				String type = data[1]; 
 
 				for(int i = 0; i < nombre; ++i){
-					this.cartes.add(new CarteMoyenLocomotion(type));
+					this.add(new CarteMoyenLocomotion(type));
 				}
 			} catch (NumberFormatException e){
 				System.err.println("Erreur de formatage sur la ligne : " + ligne);
@@ -79,20 +80,20 @@ public class PiocheMoyenLocomotion {
      * @return la carte tirée, ou null si la pioche et la défausse sont vides
      */
     public CarteMoyenLocomotion prendreCarte() {
-		int taillePioche = this.cartes.size();
+		int taillePioche = this.size();
 		if(taillePioche == 0){
 			this.creerPiocheViaDefausse();
 		}
 
-		taillePioche = this.cartes.size();
+		taillePioche = this.size();
 		if(taillePioche == 0){
 			return null;
 		}
 
 		Random rdm = new Random();
 		int indice = rdm.nextInt(taillePioche);
-		CarteMoyenLocomotion carte = this.cartes.get(indice);
-		this.cartes.remove(carte);
+		CarteMoyenLocomotion carte = this.get(indice);
+		this.remove(carte);
 		return carte;
 	}
 
@@ -100,7 +101,7 @@ public class PiocheMoyenLocomotion {
      * Affiche toutes les cartes restantes dans la console.
      */
     public void afficher(){
-        for (CarteMoyenLocomotion carte : this.cartes) {
+        for (CarteMoyenLocomotion carte : this) {
             carte.afficher();
         }
     }
@@ -109,7 +110,7 @@ public class PiocheMoyenLocomotion {
 	private void creerPiocheViaDefausse() {
 		ArrayList<CarteMoyenLocomotion> tmp = this.defausse.viderDefausse();
 		for (CarteMoyenLocomotion carte : tmp) {
-			this.cartes.add(carte);
+			this.add(carte);
 		}
 
 	}
@@ -138,7 +139,7 @@ public class PiocheMoyenLocomotion {
      * @return le nombre de cartes restantes dans la pioche, sans compter la défausse
      */
     public int obtTaille(){
-        return this.cartes.size();
+        return this.size();
     }
 
 }
