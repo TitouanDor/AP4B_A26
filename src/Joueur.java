@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 public class Joueur {
 
 	private String nom;
@@ -9,6 +11,10 @@ public class Joueur {
 	private int nombrePanneauConstruit;
 
 	private int score;
+
+	private ArrayList<CarteMoyenLocomotion> mainLocomotion;
+
+	private ArrayList<CarteRoutine> mainRoutine;
 
 	public void jouerTour() {
 
