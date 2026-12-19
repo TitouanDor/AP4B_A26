@@ -33,12 +33,18 @@ public class Route {
 	 */
 	public Route(Lieu lieu1, Lieu lieu2, int longueur, String type) throws Exception{
 		if(lieu1 == lieu2 || lieu1 == null || lieu2 == null){
-			throw new Exception("meme lieu pour la route");
+			throw new Exception("Lieux invalides pour la route");
+		}
+		if(longueur <= 0){
+			throw new Exception("La longueur de la route doit être strictement positive");
+		}
+		if(type == null || type.trim().isEmpty()){
+			throw new Exception("Le type de la route est invalide");
 		}
 		this.lieu1 = lieu1;
 		this.lieu2 = lieu2;
 		this.longueur = longueur;
-		this.type = type;
+		this.type = type.trim();
 		this.proprietaire = null;
 		this.disponible = true;
 	}

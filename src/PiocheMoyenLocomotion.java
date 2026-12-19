@@ -31,6 +31,7 @@ public class PiocheMoyenLocomotion {
 			this.reader = new Scanner(new FileInputStream(fichier));
 		} catch (FileNotFoundException e){
 			System.err.println("N'a pas pu trouver le fichier : " + fichier);
+			return;
 		}
 
 		this.chargerCarte();
@@ -64,6 +65,7 @@ public class PiocheMoyenLocomotion {
 				}
 			} catch (NumberFormatException e){
 				System.err.println("Erreur de formatage sur la ligne : " + ligne);
+				return; 
 			}
 		}
 

@@ -23,7 +23,7 @@ public class CarteRoutine{
 	 */
 	public CarteRoutine(Lieu lieu1, Lieu lieu2, int point) throws Exception{
 		if(lieu1 == lieu2 || lieu1 == null || lieu2 == null){
-			throw new Exception("Lieu invalides");
+			throw new Exception("Lieux invalides");
 		}
 		this.lieu1 = lieu1;
 		this.lieu2 = lieu2;

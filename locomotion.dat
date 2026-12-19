@@ -1,7 +1,7 @@
 #nombreDeCarte;TypeDeCarte
-30;velo
-30;pied
-30;voiture
-30;train
-30;avion
-30;bus
+64;pied
+33;bus
+33;velo
+26;voiture
+24;train
+26;optymo

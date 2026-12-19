@@ -14,6 +14,8 @@ public class PiocheRoutine {
 	private ArrayList<CarteRoutine> cartes;
 	/** Lecteur utilisé pour charger le fichier des cartes préconstruites. */
 	private Scanner reader;
+	/** generateur pour tirer une carte au hasard */
+	private Random rdm;
 
 	/**
 	 * Crée la pioche des cartes routine.
@@ -25,6 +27,7 @@ public class PiocheRoutine {
 	 */
 	public PiocheRoutine(boolean preconstruit, int nombreCarte, Graphe graphe){
 		this.cartes = new ArrayList<>();
+		this.rdm = new Random();
 		if(preconstruit){
 			this.chargerPrecon(graphe);
 		} else{
@@ -46,6 +49,7 @@ public class PiocheRoutine {
 			this.reader = new Scanner(new FileInputStream(fichier));
 		} catch (FileNotFoundException e){
 			System.err.println("N'a pas pu trouver le fichier : " + fichier);
+			return;
 		}
 
 		while(this.reader.hasNextLine()){
@@ -71,8 +75,8 @@ public class PiocheRoutine {
 					continue;
 				}
 
-				if(!graphe.chemainEntre(lieu1, lieu2, null)){
-					System.err.println("pas de chemain entre " + lieu1.obtNom() + " et " + lieu2.obtNom());
+				if(!graphe.cheminEntre(lieu1, lieu2, null)){
+					System.err.println("pas de chemin entre " + lieu1.obtNom() + " et " + lieu2.obtNom());
 					continue;
 				}
 
@@ -90,6 +94,7 @@ public class PiocheRoutine {
 				System.err.println("Erreur de formatage sur la ligne : " + ligne);
 			}
 		}
+		this.reader.close();
 	}
 
 	/**
@@ -110,7 +115,6 @@ public class PiocheRoutine {
 			return null;
 		}
 
-		Random rdm = new Random();
 		int indice = rdm.nextInt(taille);
 		CarteRoutine carte =  this.cartes.get(indice);
 		this.cartes.remove(carte);

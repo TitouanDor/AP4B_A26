@@ -19,13 +19,13 @@ public class Graphe {
 	/**
 	 * Crée le graphe du plateau.
 	 *
-	 * @param contruirePreconstruit true pour charger le plateau préconstruit,
+	 * @param construirePreconstruit true pour charger le plateau préconstruit,
 	 *                              false pour en générer un aléatoirement (pas encore implémenté)
 	 */
-	public Graphe(boolean contruirePreconstruit){
+	public Graphe(boolean construirePreconstruit){
 		this.lieux = new ArrayList<>();
 		this.routes = new ArrayList<>();
-		if(contruirePreconstruit){
+		if(construirePreconstruit){
 			chargerPrecon();
 		} else {
 			creerGraphe();
@@ -52,6 +52,7 @@ public class Graphe {
 			this.reader = new Scanner(new FileInputStream(fichier));
 		} catch (FileNotFoundException e){
 			System.err.println("N'a pas pu trouver le fichier : " + fichier);
+			return;
 		}
 
 		while(this.reader.hasNextLine()){
@@ -84,6 +85,7 @@ public class Graphe {
 			this.reader = new Scanner(new FileInputStream(fichier));
 		} catch (FileNotFoundException e){
 			System.err.println("N'a pas pu trouver le fichier : " + fichier);
+			return;
 		}
 
 		Route route;
@@ -108,8 +110,8 @@ public class Graphe {
 				if(lieu1 == null || lieu2 == null){
 					continue;
 				}
-				int longueur = Integer.parseInt(data[2]);
-				String type = data[3];
+				int longueur = Integer.parseInt(data[2].trim());
+				String type = data[3].trim();
 
 				try{
 					route = new Route(lieu1, lieu2, longueur, type);
@@ -173,8 +175,11 @@ public class Graphe {
 	 *               ou null pour utiliser toutes les routes
 	 * @return true si un chemin existe, false sinon
 	 */
-	public boolean chemainEntre(Lieu l1, Lieu l2, Joueur joueur){
-		//Cherche un chemain si joueur = null regarde qu'importe le proprio des chemains
+	public boolean cheminEntre(Lieu l1, Lieu l2, Joueur joueur){
+		if (l1 == null || l2 == null){
+			return false;
+		}
+		//Cherche un chemin si joueur = null regarde qu'importe le proprio des chemins
 		ArrayList<Lieu> aVisiter = new ArrayList<>();
 		ArrayList<Lieu> visiter = new ArrayList<>();
 		aVisiter.add(l1);

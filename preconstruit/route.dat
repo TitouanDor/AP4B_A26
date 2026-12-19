@@ -1,6 +1,99 @@
 #lieu1;lieu2;longueur;type
-T306;P406;3;pied
-T306;B102;7;voiture
-A101;B102;4;velo
-A101;T306;8;train
-A101;B101;4;avion
+UTSEUS;Saarbrücken;4;train
+UTSEUS;Saarbrücken;4;voiture
+Saarbrücken;Lac de Malsaucy;2;bus
+Saarbrücken;Lac de Malsaucy;2;voiture
+Saarbrücken;UTT;2;voiture
+Lac de Malsaucy;Axone;2;velo
+Lac de Malsaucy;La poudrière;1;bus
+Lac de Malsaucy;UTC;2;voiture
+Axone;La poudrière;3;velo
+UTC;UTT;1;train
+UTC;La poudrière;2;voiture
+UTC;La poudrière;2;bus
+UTC;FIMU;2;voiture
+Axone;Obrian;3;pied
+La poudrière;Obrian;4;pied
+La poudrière;Obrian;4;velo
+Obrian;M207;3;pied
+Obrian;M207;3;bus
+M207;M020;2;pied
+M020;M306;3;pied
+M306;M207;3;pied
+M207;La gommette;2;velo
+Obrian;La gommette;2;pied
+La gommette;La citadelle;4;bus
+Obrian;La citadelle;4;bus
+La poudrière;La citadelle;4;voiture
+UTT;Le gymnase;3;voiture
+Le gymnase;FIMU;2;velo
+FIMU;La poudrière;3;bus
+FIMU;La poudrière;3;velo
+La poudrière;Accueil;3;bus
+Accueil;La citadelle;2;velo
+FIMU;RU;2;bus
+Accueil;RU;2;voiture
+Accueil;BU;2;bus
+RU;BU;2;velo
+BU;Infirmerie;2;voiture
+BU;Bureau séjour international;2;pied
+Bureau séjour international;La citadelle;4;voiture
+RU;Atraxion;3;voiture
+Le gymnase;B205;3;pied
+Le gymnase;B205;3;velo
+B205;I102;3;pied
+B205;I102;3;velo
+Le gymnase;DSI;2;train
+FIMU;DSI;3;bus
+FIMU;DSI;3;velo
+DSI;A101;4;pied
+DSI;Bureau Gechter;4;train
+DSI;Bureau Gechter;4;bus
+I102;Crunch Lab;8;train
+A101;A102;3;pied
+A101;Bureau Gechter;2;pied
+A102;Crunch Lab;4;train
+A102;A208;4;pied
+A208;Bureau Gechter;3;bus
+A208;Crunch Lab;4;bus
+A208;E101;2;pied
+Crunch Lab;B101;4;bus
+B101;H012;2;pied
+H012;E101;3;pied
+B101;Foyer;4;pied
+Foyer;E101;4;velo
+Bureau Gechter;E101;4;pied
+DSI;Atraxion;3;train
+Bureau Gechter;Atraxion;4;voiture
+Atraxion;Infirmerie;2;voiture
+Atraxion;Bureau Dubaj;1;voiture
+E101;Bureau Dubaj;6;train
+E101;Plateforme TITAN;4;velo
+Bureau Dubaj;Plateforme TITAN;4;pied
+Bureau Dubaj;P306;3;pied
+Infirmerie;CH03;3;pied
+Bureau séjour international;CH03;2;velo
+Bureau séjour international;T305;4;velo
+CH03;T305;4;pied
+CH03;P306;4;pied
+CH03;T306;4;pied
+T305;MDE;6;bus
+P306;P418;3;pied
+P306;T306;3;pied
+P418;T306;3;pied
+P418;P002;3;pied
+P418;Plateforme TITAN;2;velo
+T306;MDE;2;velo
+Plateforme TITAN;P002;3;bus
+P002;MDE;2;velo
+P002;P108;2;pied
+P108;MDE;3;velo
+Foyer;Bureau Emilie Vuillerot;2;train
+Bureau Emilie Vuillerot;Bureau AE;2;pied
+Bureau Emilie Vuillerot;R103;4;train
+Plateforme TITAN;Bureau AE;4;pied
+Bureau AE;P002;4;pied
+Bureau AE;R103;2;bus
+Bureau AE;Seven'go;4;voiture
+R103;Seven'go;3;pied
+Seven'go;P108;3;velo
