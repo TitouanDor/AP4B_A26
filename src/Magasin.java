@@ -41,6 +41,9 @@ public class Magasin {
 	 * @return la carte prise
 	 */
 	public CarteMoyenLocomotion prendreCarteId(int numero) {
+		if (numero < 0 || numero >= this.taille){
+			return null;
+		}
 		CarteMoyenLocomotion carte = this.cartes[numero];
 		this.cartes[numero] = this.pioche.prendreCarte();
 		this.check();
@@ -53,7 +56,9 @@ public class Magasin {
 	 */
 	private void refaireMagasin() {
 		for (CarteMoyenLocomotion carte : this.cartes) {
-			this.defausse.mettreCarte(carte);
+			if (carte != null){
+				this.defausse.mettreCarte(carte);
+			}
 		}
 
 		for(int i = 0; i < this.taille; ++i){
@@ -99,8 +104,10 @@ public class Magasin {
 
 	/** Refait le magasin tant qu'il n'est pas valide (voir {@link #magasinOK()}). */
 	private void check(){
-		while(!this.magasinOK()){
+		int essais = 0;
+		while(!this.magasinOK() && essais < 20){
 			this.refaireMagasin();
+			essais += 1; 
 		}
 	}
 

@@ -49,7 +49,7 @@ public class Graphe {
 	 */
 	private void chargerLieu(String fichier){
 		try {
-			this.reader = new Scanner(new FileInputStream(fichier));
+			this.reader = new Scanner(new FileInputStream(fichier), "UTF-8");
 		} catch (FileNotFoundException e){
 			System.err.println("N'a pas pu trouver le fichier : " + fichier);
 			return;
@@ -82,7 +82,7 @@ public class Graphe {
 	private void chargerRoute(){
 		String fichier = "../preconstruit/route.dat";
 		try {
-			this.reader = new Scanner(new FileInputStream(fichier));
+			this.reader = new Scanner(new FileInputStream(fichier), "UTF-8");
 		} catch (FileNotFoundException e){
 			System.err.println("N'a pas pu trouver le fichier : " + fichier);
 			return;
@@ -103,9 +103,9 @@ public class Graphe {
 			}
 
 			try{
-				String nomLieu = data[0];
+				String nomLieu = data[0].trim();
 				Lieu lieu1 = this.obtLieu(nomLieu);
-				nomLieu = data[1];
+				nomLieu = data[1].trim();
 				Lieu lieu2 = this.obtLieu(nomLieu);
 				if(lieu1 == null || lieu2 == null){
 					continue;
