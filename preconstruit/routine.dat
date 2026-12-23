@@ -1,4 +1,41 @@
-#lieu1;lieu2;point
-T306;A101;6
-T306;B101;6
-T306;P406;6
+#lieu1;lieu2;point;description
+Bureau Gechter;Bureau Dubaj;5;Dépôt d'un rendu au Bureau Gechter puis au Bureau Dubaj.
+Le gymnase;A101;6;Fin du sport au gymnase, direction le CM en A101.
+UTC;BU;6;Retrouve un ami de l'UTC pour réviser à la BU.
+Plateforme TITAN;A208;6;Essais finis sur TITAN, retour en TD en A208.
+Accueil;DSI;7;Badge oublié : passage à l'Accueil avant la DSI.
+A101;Crunch Lab;7;Fin de cours en A101, cap sur le Crunch Lab pour imprimer.
+Infirmerie;T306;7;Pansement posé à l'Infirmerie, retour en cours en T306.
+M020;La citadelle;8;Fin de TP en M020, petite balade jusqu'à la citadelle.
+R103;MDE;8;Réunion finie en R103, pause détente à la MDE.
+H012;Bureau Emilie Vuillerot;8;Passage au Bureau Emilie Vuillerot après un TD en H012.
+P002;Foyer;8;Gros CM en P002, café bien mérité au Foyer.
+UTT;Bureau séjour international;9;Échange avec l'UTT : dossier au Bureau séjour international.
+La gommette;FIMU;9;Passage à La gommette avant un concert au FIMU.
+Infirmerie;P418;9;Bref arrêt à l'Infirmerie puis TP en salle P418.
+M207;BU;10;Cours fini en M207, direction la BU pour bosser.
+Atraxion;Foyer;11;Salon étudiant à Atraxion, débrief autour d'un café au Foyer.
+Obrian;Atraxion;11;Sortie à l'Obrian avant une conférence à Atraxion.
+Saarbrücken;CH03;12;Retour d'échange de Saarbrücken, débrief au chateau en CH03.
+Lac de Malsaucy;T305;12;Footing au Malsaucy avant un CM en T305.
+I102;Bureau Gechter;12;Projet C compilé en I102, démo au Bureau Gechter.
+P418;FIMU;12;Fin de TD en P418, maintenant direction le FIMU.
+E101;Accueil;12;Oubli de clé en E101 : direction l'Accueil.
+P108;RU;13;Cours de chimie en P108, puis direction le RU pour manger.
+T306;A101;13;Fin de TD en T306, traverse le campus vers l'amphi A101.
+CH03;B205;13;Demande d'informations en CH03 suivie d'un cours de langue en B205.
+Bureau AE;BU;13;Récupère du matos au Bureau AE avant de bosser à la BU.
+Plateforme TITAN;La poudrière;13;Manips sur TITAN puis soirée à La poudrière.
+T306;B101;14;Enchaîne un cours en T306 puis un examen en B101.
+Crunch Lab;P306;15;Pièce prototypée au Crunch Lab, montage en P306.
+A102;MDE;15;Partiel terminé en A102, décompression à la MDE.
+M020;Bureau Dubaj;16;Compte-rendu fini en M020, dépôt au Bureau Dubaj.
+Seven'go;DSI;16;Après avoir mangé au Seven'go : direction la DSI.
+La citadelle;H012;17;Matinée à La citadelle, TD d'automatique en H012.
+Obrian;E101;18;Pause à l'Obrian avant un CM tardif en E101.
+I102;MDE;20;Session de code en I102, soirée club à la MDE.
+UTSEUS;MDE;22;Retour de semestre à l'UTSEUS, retrouvailles à la MDE.
+Axone;Seven'go;24;Concert à l'Axone puis repas au Seven'go.
+M020;Crunch Lab;26;Traversée depuis M020 pour imprimer au Crunch Lab.
+M306;R103;27;Longue traversée de M306 jusqu'à la salle R103.
+M306;B101;28;Marathon du campus : de M306 jusqu'à la salle B101.
