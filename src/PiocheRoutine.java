@@ -36,7 +36,7 @@ public class PiocheRoutine extends ArrayList<CarteRoutine>{
 
 	/**
 	 * Charge les cartes depuis ../preconstruit/routine.dat.
-	 * Format d'une ligne : lieu1;lieu2;point
+	 * Format d'une ligne : lieu1;lieu2;point;description (description optionnelle)
 	 * Les lignes vides, les commentaires (#) et les cartes invalides (lieu inconnu,
 	 * lieux identiques, aucun chemin entre les lieux, mauvais format) sont ignorés.
 	 *
@@ -45,7 +45,7 @@ public class PiocheRoutine extends ArrayList<CarteRoutine>{
 	private void chargerPrecon(Graphe graphe){
 		String fichier = "../preconstruit/routine.dat";
 		try {
-			this.reader = new Scanner(new FileInputStream(fichier));
+			this.reader = new Scanner(new FileInputStream(fichier), "UTF-8");
 		} catch (FileNotFoundException e){
 			System.err.println("N'a pas pu trouver le fichier : " + fichier);
 			return;
@@ -57,18 +57,18 @@ public class PiocheRoutine extends ArrayList<CarteRoutine>{
                 continue; 
             }
 
-			String[] data = ligne.split(";");
+			String[] data = ligne.split(";",4);
 
-			if (data.length != 3){
+			if (data.length != 3 && data.length != 4){
 				continue;
 			}
 
 			CarteRoutine carte;
 
 			try{
-				String nomLieu = data[0];
+				String nomLieu = data[0].trim();
 				Lieu lieu1 = graphe.obtLieu(nomLieu);
-				nomLieu = data[1];
+				nomLieu = data[1].trim();
 				Lieu lieu2 = graphe.obtLieu(nomLieu);
 				if(lieu1 == null || lieu2 == null){
 					continue;
@@ -79,10 +79,14 @@ public class PiocheRoutine extends ArrayList<CarteRoutine>{
 					continue;
 				}
 
-				int point = Integer.parseInt(data[2]);
+				int point = Integer.parseInt(data[2].trim());
+				String description = "";
+				if (data.length == 4){
+					description = data[3].trim();
+				}
 
 				try{
-					carte = new CarteRoutine(lieu1, lieu2, point);
+					carte = new CarteRoutine(lieu1, lieu2, point, description);
 				} catch (Exception e){
 					continue;
 				}
