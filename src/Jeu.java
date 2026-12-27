@@ -1,5 +1,6 @@
 import ecranAccueil.UI.EcranAccueil;
 import ecranAccueil.UI.EcranJeu;
+import ecranAccueil.controller.ControleurAccueil;
 
 import javax.swing.*;
 import java.awt.*;
@@ -59,8 +60,11 @@ public class Jeu {
 		EcranAccueil accueil = new EcranAccueil();
 		EcranJeu jeu = new EcranJeu();
 
+
 		conteneur.add(accueil, "accueil");
 		conteneur.add(jeu, "jeu");
+
+		new ControleurAccueil(accueil, () -> cartes.show(conteneur, "jeu"));
 
 		frame.add(conteneur);
 		frame.setVisible(true);

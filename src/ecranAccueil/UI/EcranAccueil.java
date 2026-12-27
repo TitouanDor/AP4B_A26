@@ -26,7 +26,7 @@ public class EcranAccueil extends JPanel {
         JPanel grilleNomJoueur = new JPanel(new GridLayout(0, 3, 10, 10));
 
         // titre
-        JLabel textParam = new JLabel("Paramètre Partie");
+        JLabel textParam = new JLabel("Paramètres Partie");
         textParam.setFont(new Font("Aptos", Font.BOLD, 50));
         textParam.setForeground(Color.pink);
         textParam.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -57,12 +57,6 @@ public class EcranAccueil extends JPanel {
                 new CouleurJoueur("Canard", new Color(40, 136, 142))
         };
         JComboBox<CouleurJoueur> choixCouleur = new JComboBox<>(couleurs);
-
-
-        //Boutton demarrer partie
-
-        JButton demarrer = new JButton("Démarrer la partie");
-
 
         //ajout des composant a la page
 
@@ -144,5 +138,6 @@ public class EcranAccueil extends JPanel {
     public void afficherErreur(String message){
         JOptionPane.showMessageDialog(this, message);
     }
+
 }
 

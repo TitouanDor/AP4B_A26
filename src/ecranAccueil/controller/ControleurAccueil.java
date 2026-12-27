@@ -31,6 +31,7 @@ public class ControleurAccueil {
         for(int i = 0; i< noms.size(); i++){
             partie.ajouterJoueur(noms.get(i),couleurs.get(i) );
         }
+        versJeu.run();
     }
 
     public Partie getPartie(){
