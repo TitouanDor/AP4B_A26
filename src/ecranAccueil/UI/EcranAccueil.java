@@ -11,7 +11,7 @@ public class EcranAccueil extends JPanel {
     private final List<JTextField> champsNoms = new ArrayList<>();
     private final List<JComboBox<CouleurJoueur>> combos = new ArrayList<>();
     private final JButton demarrer = new JButton("Démarrer la partie");
-
+    private boolean echangeEnCours = false;
     public EcranAccueil() {
 
         setLayout(new BorderLayout());
@@ -68,6 +68,7 @@ public class EcranAccueil extends JPanel {
 
 
         for (int i = 1; i <= 6; i++) {
+
             JLabel nom = new JLabel("joueur " + i + " :");
             JTextField champ = new JTextField();
             nom.setHorizontalAlignment(SwingConstants.RIGHT);
@@ -76,19 +77,35 @@ public class EcranAccueil extends JPanel {
             grilleNomJoueur.add(champ);
             champsNoms.add(champ);
 
-
-
-
             JComboBox<CouleurJoueur> combo = new JComboBox<>(couleurs);
             combo.setRenderer(new CouleurRenderer());
             combo.setFocusable(false);
             combo.setSelectedIndex(i - 1);
+            combo.putClientProperty("prec", combo.getSelectedIndex());
 
             combo.addActionListener(e -> {
                 CouleurJoueur choisie = (CouleurJoueur) combo.getSelectedItem();
                 combo.setForeground(choisie.couleur);
             });
             combo.setForeground(((CouleurJoueur) combo.getSelectedItem()).couleur);
+
+            combo.addActionListener((e->{
+                if (echangeEnCours) return;
+                echangeEnCours = true;
+
+                int nouveau = combo.getSelectedIndex();
+                int ancien = (int) combo.getClientProperty("prec");
+
+                for (JComboBox<CouleurJoueur> autre : combos){
+                    if (autre != combo && autre.getSelectedIndex() == nouveau){
+                        autre.setSelectedIndex(ancien);
+                        autre.putClientProperty("prec", ancien);
+                    }
+                }
+                combo.putClientProperty("prec", nouveau);
+
+                echangeEnCours= false;
+            }));
 
             grilleNomJoueur.add(combo);
             combos.add(combo);
@@ -115,27 +132,27 @@ public class EcranAccueil extends JPanel {
 
     }
 
-    public void addDemarrerListener(ActionListener l){
+    public void addDemarrerListener(ActionListener l) {
         demarrer.addActionListener(l);
     }
 
-    public List<String> ObtNoms(){
+    public List<String> ObtNoms() {
         List<String> noms = new ArrayList<>();
-        for (JTextField c :  champsNoms){
+        for (JTextField c : champsNoms) {
             noms.add(c.getText().trim());
         }
         return noms;
     }
 
-    public List<Color> getCouleur(){
+    public List<Color> getCouleur() {
         List<Color> res = new ArrayList<>();
-        for(JComboBox<CouleurJoueur> c : combos){
+        for (JComboBox<CouleurJoueur> c : combos) {
             res.add(((CouleurJoueur) c.getSelectedItem()).couleur);
         }
         return res;
     }
 
-    public void afficherErreur(String message){
+    public void afficherErreur(String message) {
         JOptionPane.showMessageDialog(this, message);
     }
 
