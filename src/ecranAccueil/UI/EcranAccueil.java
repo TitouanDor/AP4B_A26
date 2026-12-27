@@ -2,9 +2,17 @@ package ecranAccueil.UI;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionListener;
+import java.util.ArrayList;
+import java.util.List;
 
 public class EcranAccueil extends JPanel {
-    public EcranAccueil(Runnable surDemarrer) {
+
+    private final List<JTextField> champsNoms = new ArrayList<>();
+    private final List<JComboBox<CouleurJoueur>> combos = new ArrayList<>();
+    private final JButton demarrer = new JButton("Démarrer la partie");
+
+    public EcranAccueil() {
 
         setLayout(new BorderLayout());
 
@@ -67,10 +75,15 @@ public class EcranAccueil extends JPanel {
 
         for (int i = 1; i <= 6; i++) {
             JLabel nom = new JLabel("joueur " + i + " :");
+            JTextField champ = new JTextField();
             nom.setHorizontalAlignment(SwingConstants.RIGHT);
             grilleNomJoueur.add(nom);
 
-            grilleNomJoueur.add(new JTextField(15));
+            grilleNomJoueur.add(champ);
+            champsNoms.add(champ);
+
+
+
 
             JComboBox<CouleurJoueur> combo = new JComboBox<>(couleurs);
             combo.setRenderer(new CouleurRenderer());
@@ -84,6 +97,7 @@ public class EcranAccueil extends JPanel {
             combo.setForeground(((CouleurJoueur) combo.getSelectedItem()).couleur);
 
             grilleNomJoueur.add(combo);
+            combos.add(combo);
         }
 
 
@@ -105,6 +119,30 @@ public class EcranAccueil extends JPanel {
         add(colonne, BorderLayout.NORTH);
 
 
+    }
+
+    public void addDemarrerListener(ActionListener l){
+        demarrer.addActionListener(l);
+    }
+
+    public List<String> ObtNoms(){
+        List<String> noms = new ArrayList<>();
+        for (JTextField c :  champsNoms){
+            noms.add(c.getText().trim());
+        }
+        return noms;
+    }
+
+    public List<Color> getCouleur(){
+        List<Color> res = new ArrayList<>();
+        for(JComboBox<CouleurJoueur> c : combos){
+            res.add(((CouleurJoueur) c.getSelectedItem()).couleur);
+        }
+        return res;
+    }
+
+    public void afficherErreur(String message){
+        JOptionPane.showMessageDialog(this, message);
     }
 }
 
