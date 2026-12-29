@@ -14,13 +14,13 @@ public class Jeu {
 	private boolean tourFinal;
 
 	public static void main(String[] args){
-		/*boolean precon = true;
+		boolean precon = true;
         System.out.println("Hello World !");
 		Defausse d = new Defausse();
 		PiocheMoyenLocomotion p = new PiocheMoyenLocomotion(d);
 		Graphe g = new Graphe(precon);
 		PiocheRoutine pr = new PiocheRoutine(precon, 0, g);
-		Magasin m = new Magasin(p, d);*/
+		Magasin m = new Magasin(p, d);
 
 		SwingUtilities.invokeLater(Jeu::createAndShowGUI);
 

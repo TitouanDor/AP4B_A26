@@ -8,6 +8,16 @@ import java.util.List;
 
 public class EcranAccueil extends JPanel {
 
+    private static final int MIN_JOUEUR = 2;
+    private static final int MAX_JOUEUR = 6;
+    private int nbJoueurs = MIN_JOUEUR;
+
+    private final List<JLabel> labelsNoms = new ArrayList<>();
+    private final JPanel grilleNomJoueur = new JPanel(new GridLayout(0, 3, 10, 10));
+    private final JLabel nb = new JLabel(String.valueOf(MIN_JOUEUR));
+    private final JButton nbJoueurPlus = new JButton("+");
+    private final JButton nbJoueurMoins = new JButton("-");
+
     private final List<JTextField> champsNoms = new ArrayList<>();
     private final List<JComboBox<CouleurJoueur>> combos = new ArrayList<>();
     private final JButton demarrer = new JButton("Démarrer la partie");
@@ -23,7 +33,6 @@ public class EcranAccueil extends JPanel {
         JPanel ligneNBJoueur = new JPanel();
         ligneNBJoueur.setLayout(new BoxLayout(ligneNBJoueur, BoxLayout.LINE_AXIS));
 
-        JPanel grilleNomJoueur = new JPanel(new GridLayout(0, 3, 10, 10));
 
         // titre
         JLabel textParam = new JLabel("Paramètres Partie");
@@ -37,11 +46,8 @@ public class EcranAccueil extends JPanel {
         JLabel nbJoueur = new JLabel("Nombre Joueur :");
         nbJoueur.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
 
-        JButton nbJoueurPlus = new JButton("+");
 
-        JButton nbJoueurMoins = new JButton("-");
 
-        JLabel nb = new JLabel("2");// faudra mettre le nombre de joueur minimal direct
         nb.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
 
 
@@ -62,19 +68,19 @@ public class EcranAccueil extends JPanel {
 
         //nombre de joueur
         ligneNBJoueur.add(nbJoueur);
+
         ligneNBJoueur.add(nbJoueurMoins);
         ligneNBJoueur.add(nb);
         ligneNBJoueur.add(nbJoueurPlus);
 
 
-        for (int i = 1; i <= 6; i++) {
+        for (int i = 1; i <= MAX_JOUEUR ; i++) {
 
             JLabel nom = new JLabel("joueur " + i + " :");
-            JTextField champ = new JTextField();
             nom.setHorizontalAlignment(SwingConstants.RIGHT);
-            grilleNomJoueur.add(nom);
+            labelsNoms.add(nom);
 
-            grilleNomJoueur.add(champ);
+            JTextField champ = new JTextField();
             champsNoms.add(champ);
 
             JComboBox<CouleurJoueur> combo = new JComboBox<>(couleurs);
@@ -107,16 +113,29 @@ public class EcranAccueil extends JPanel {
                 echangeEnCours= false;
             }));
 
-            grilleNomJoueur.add(combo);
+
             combos.add(combo);
         }
 
+        nbJoueurPlus.addActionListener(e->{
+            if(nbJoueurs < MAX_JOUEUR){
+                nbJoueurs++;
+                mettreAJourLigne();
+            }
+        });
+        nbJoueurMoins.addActionListener(e->{
+            if (nbJoueurs > MIN_JOUEUR){
+                nbJoueurs--;
+                mettreAJourLigne();
+            }
+        });
 
         // alignement et taille
         grilleNomJoueur.setAlignmentX(Component.CENTER_ALIGNMENT);
-        grilleNomJoueur.setMaximumSize(grilleNomJoueur.getPreferredSize());
         demarrer.setAlignmentX(Component.CENTER_ALIGNMENT);
         ligneNBJoueur.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        mettreAJourLigne();
 
 
         colonne.add(textParam);
@@ -132,22 +151,40 @@ public class EcranAccueil extends JPanel {
 
     }
 
+    private void mettreAJourLigne(){
+        nb.setText(String.valueOf(nbJoueurs));
+
+        grilleNomJoueur.removeAll();
+        for (int i = 0; i < nbJoueurs; i++) {
+            grilleNomJoueur.add(labelsNoms.get(i));
+            grilleNomJoueur.add(champsNoms.get(i));
+            grilleNomJoueur.add(combos.get(i));
+        }
+
+        nbJoueurMoins.setEnabled(nbJoueurs > MIN_JOUEUR);
+        nbJoueurPlus.setEnabled(nbJoueurs < MAX_JOUEUR);
+
+        grilleNomJoueur.setMaximumSize(grilleNomJoueur.getPreferredSize());
+        grilleNomJoueur.revalidate();
+        grilleNomJoueur.repaint();
+    }
+
     public void addDemarrerListener(ActionListener l) {
         demarrer.addActionListener(l);
     }
 
     public List<String> ObtNoms() {
         List<String> noms = new ArrayList<>();
-        for (JTextField c : champsNoms) {
-            noms.add(c.getText().trim());
+        for (int i = 0; i < nbJoueurs; i++) {
+            noms.add(champsNoms.get(i).getText().trim());
         }
         return noms;
     }
 
     public List<Color> getCouleur() {
         List<Color> res = new ArrayList<>();
-        for (JComboBox<CouleurJoueur> c : combos) {
-            res.add(((CouleurJoueur) c.getSelectedItem()).couleur);
+        for (int i = 0; i < nbJoueurs; i++) {
+            res.add(((CouleurJoueur) combos.get(i).getSelectedItem()).couleur);
         }
         return res;
     }
