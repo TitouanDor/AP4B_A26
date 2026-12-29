@@ -1,4 +1,4 @@
-package ecranAccueil.UI;
+package jeu.vue;
 
 import javax.swing.*;
 import java.awt.*;

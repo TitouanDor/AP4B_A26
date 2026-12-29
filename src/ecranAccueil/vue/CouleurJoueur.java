@@ -1,4 +1,4 @@
-package ecranAccueil.UI;
+package ecranAccueil.vue;
 
 import java.awt.*;
 

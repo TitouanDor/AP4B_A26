@@ -1,6 +1,6 @@
-package ecranAccueil.controller;
+package ecranAccueil.controleur;
 
-import ecranAccueil.UI.EcranAccueil;
+import ecranAccueil.vue.EcranAccueil;
 import ecranAccueil.modele.Partie;
 
 import java.awt.*;

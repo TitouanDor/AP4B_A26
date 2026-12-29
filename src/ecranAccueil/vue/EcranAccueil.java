@@ -1,4 +1,4 @@
-package ecranAccueil.UI;
+package ecranAccueil.vue;
 
 import javax.swing.*;
 import java.awt.*;
@@ -43,7 +43,7 @@ public class EcranAccueil extends JPanel {
 
 
         //NB JOUEUR
-        JLabel nbJoueur = new JLabel("Nombre Joueur :");
+        JLabel nbJoueur = new JLabel("Nombre jeu.modele.Joueur :");
         nbJoueur.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
 
 
