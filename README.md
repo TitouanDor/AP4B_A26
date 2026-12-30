@@ -7,6 +7,6 @@ A partir du dossier sources du projet faite
 ```
 mkdir build
 cd build
-javac ../src/*.java -d .
+javac ../src/*/*.java -d .
 java jeu.modele.Jeu
 ```
