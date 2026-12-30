@@ -1,5 +1,6 @@
 package jeu.modele;
 
+
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.Scanner;
@@ -31,7 +32,7 @@ public class PiocheMoyenLocomotion extends ArrayList<CarteMoyenLocomotion>{
 		this.defausse = defausse;
 		String fichier = "../locomotion.dat";
 		try {
-			this.reader = new Scanner(new FileInputStream(fichier));
+			this.reader = new Scanner(new FileInputStream(fichier), "UTF-8");
 		} catch (FileNotFoundException e){
 			System.err.println("N'a pas pu trouver le fichier : " + fichier);
 			return;
@@ -60,15 +61,15 @@ public class PiocheMoyenLocomotion extends ArrayList<CarteMoyenLocomotion>{
 			}
 
 			try{
-				int nombre = Integer.parseInt(data[0]);
-				String type = data[1]; 
+				int nombre = Integer.parseInt(data[0].trim());
+				String type = data[1].trim(); 
 
 				for(int i = 0; i < nombre; ++i){
 					this.add(new CarteMoyenLocomotion(type));
 				}
 			} catch (NumberFormatException e){
 				System.err.println("Erreur de formatage sur la ligne : " + ligne);
-				return; 
+				continue; 
 			}
 		}
 
@@ -143,5 +144,6 @@ public class PiocheMoyenLocomotion extends ArrayList<CarteMoyenLocomotion>{
     public int obtTaille(){
         return this.size();
     }
+
 
 }
